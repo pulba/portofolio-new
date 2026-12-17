@@ -7,7 +7,7 @@ import Navbar from "../components/Navbar.astro";
 import fotoProfile from "../assets/foto-2.webp";
 import fotoAbout from "../assets/foto-1.webp";
 import projectImage1 from "../assets/image.webp";
-import projectImage2 from "../assets/image copy.webp";
+import projectImage2 from "../assets/project-sekulah.svg";
 import projectImage3 from "../assets/image copy 2.webp";
 import projectCompressor from "../assets/project-compressor.svg";
 import projectCropratio from "../assets/project-cropratio.svg";
@@ -66,15 +66,17 @@ const projects = [
     desc: "A responsive and interactive web platform engineered for bespoke digital wedding invitations.",
     image: projectImage1,
     tags: ["Astro", "Tailwind", "Interactive"],
-    year: "2025"
+    year: "2025",
+    url: "https://jejakbahagia.com/"
   },
   {
     index: "02",
     title: "Sekulah",
-    desc: "Educational institution platform designed for integrated school communication and student tracking.",
+    desc: "Integrated school information system — attendance, CBT exams, admissions, tuition, and report cards in one ecosystem.",
     image: projectImage2,
     tags: ["Astro", "Tailwind", "Platform"],
-    year: "2025"
+    year: "2025",
+    url: "https://sekulah-website.pages.dev/"
   },
   {
     index: "03",
@@ -392,11 +394,21 @@ const certificates = [
             <article class="hairline bg-neutral-900/30 flex flex-col group hover:bg-neutral-900/70 transition-colors duration-200">
               <!-- Image Container -->
               <div class="aspect-[16/10] overflow-hidden bg-neutral-950 hairline-b relative">
-                <Image
-                  src={proj.image}
-                  alt={proj.title}
-                  class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
-                />
+                {proj.url ? (
+                  <a href={proj.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${proj.title}`}>
+                    <Image
+                      src={proj.image}
+                      alt={proj.title}
+                      class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    />
+                  </a>
+                ) : (
+                  <Image
+                    src={proj.image}
+                    alt={proj.title}
+                    class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                  />
+                )}
                 <span class="absolute top-3 right-3 font-mono text-[10px] bg-neutral-950/80 text-neutral-300 px-2 py-1 uppercase tracking-widest hairline">
                   {proj.year}
                 </span>
