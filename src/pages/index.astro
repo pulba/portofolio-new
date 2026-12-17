@@ -9,6 +9,13 @@ import fotoAbout from "../assets/foto-1.webp";
 import projectImage1 from "../assets/image.webp";
 import projectImage2 from "../assets/image copy.webp";
 import projectImage3 from "../assets/image copy 2.webp";
+import projectCompressor from "../assets/project-compressor.svg";
+import projectCropratio from "../assets/project-cropratio.svg";
+import projectWordlayout from "../assets/project-wordlayout.svg";
+import projectBagiUang from "../assets/project-bagi-uang.svg";
+import projectPakoding from "../assets/project-pakoding.svg";
+import projectTalkspin from "../assets/project-talkspin.svg";
+import projectWebDesa from "../assets/project-web-desa.svg";
 import certificate1 from "../assets/sertikat.webp";
 import certificate2 from "../assets/sertikat2.webp";
 import certificate3 from "../assets/sertikat3.webp";
@@ -76,6 +83,69 @@ const projects = [
     image: projectImage3,
     tags: ["Astro", "Tailwind", "Corporate"],
     year: "2024"
+  },
+  {
+    index: "04",
+    title: "Media Compressor",
+    desc: "Browser-based image and audio compressor. Batch-convert images to WebP and shrink MP3s with zero server uploads.",
+    image: projectCompressor,
+    tags: ["JavaScript", "Canvas API", "Privacy-First"],
+    year: "2026",
+    url: "https://compressor-bq8.pages.dev/"
+  },
+  {
+    index: "05",
+    title: "CropRatio",
+    desc: "Free image cropper with preset and custom aspect ratios, pixel-exact output sizing, and JPEG, PNG, or WebP export — processed locally.",
+    image: projectCropratio,
+    tags: ["JavaScript", "Cropper.js", "Client-Side"],
+    year: "2026",
+    url: "https://cropratio.pages.dev/"
+  },
+  {
+    index: "06",
+    title: "WordLayout Pro",
+    desc: "Auto-formatter that turns raw .docx manuscripts into print-ready academic documents — sections, page numbers, and APA tables in seconds.",
+    image: projectWordlayout,
+    tags: ["JavaScript", "OpenXML", "Automation"],
+    year: "2026",
+    url: "https://wordlayout.pages.dev/"
+  },
+  {
+    index: "07",
+    title: "Bagi Uang",
+    desc: "Income-splitting app that auto-allocates every payday across needs, food, investment, emergency fund, and fun money.",
+    image: projectBagiUang,
+    tags: ["JavaScript", "Finance", "Local Storage"],
+    year: "2026",
+    url: "https://bagi-uang.pages.dev/"
+  },
+  {
+    index: "08",
+    title: "PaKoding",
+    desc: "Digital textbook platform for creative multimedia — 9 modules and 70+ topics with search, filters, and a distraction-free reader.",
+    image: projectPakoding,
+    tags: ["Astro", "Tailwind", "SSG"],
+    year: "2026",
+    url: "https://pakoding-learning.pages.dev/"
+  },
+  {
+    index: "09",
+    title: "TalkSpin",
+    desc: "Spontaneous public-speaking trainer: spin the wheel for one of 1,000 topics across 20 categories, then speak against the timer.",
+    image: projectTalkspin,
+    tags: ["Astro", "Tailwind", "Interactive"],
+    year: "2026",
+    url: "https://talkspin.pages.dev/"
+  },
+  {
+    index: "10",
+    title: "Web Desa — Desa Makmur",
+    desc: "Village government portal with news, public services, village statistics, and a local UMKM product showcase.",
+    image: projectWebDesa,
+    tags: ["Astro", "Tailwind", "TinaCMS"],
+    year: "2026",
+    url: "https://web-desa.pages.dev/"
   }
 ];
 
@@ -312,7 +382,7 @@ const certificates = [
           <span class="font-mono text-xs text-rose-500 font-bold uppercase tracking-widest">03 //</span>
           <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">Selected Works</h2>
         </div>
-        <span class="font-mono text-xs text-neutral-500 uppercase tracking-widest hidden sm:inline">INDEX 2024-2025</span>
+        <span class="font-mono text-xs text-neutral-500 uppercase tracking-widest hidden sm:inline">INDEX 2024-2026</span>
       </div>
 
       <!-- Project Cards Grid -->
@@ -350,12 +420,22 @@ const certificates = [
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5 pt-4 hairline-t">
+                <div class="flex flex-wrap items-center gap-1.5 pt-4 hairline-t">
                   {proj.tags.map((t) => (
                     <span class="font-mono text-[10px] text-neutral-400 uppercase px-2 py-0.5 bg-neutral-900 hairline">
                       {t}
                     </span>
                   ))}
+                  {proj.url && (
+                    <a
+                      href={proj.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[10px] font-bold text-rose-500 uppercase tracking-widest ml-auto hover:text-white transition-colors"
+                    >
+                      View Live &rarr;
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -484,18 +564,6 @@ const certificates = [
             <span class="text-neutral-500 group-hover:text-white transition-colors">&rarr;</span>
           </a>
 
-          <!-- WhatsApp -->
-          <a
-            href="https://wa.me/+6285840294989"
-            target="_blank"
-            class="flex justify-between items-center p-6 hover:bg-neutral-900 group transition-colors"
-          >
-            <div>
-              <span class="text-emerald-400 block mb-1">02 // WHATSAPP</span>
-              <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">+628 5840 294989</span>
-            </div>
-            <span class="text-neutral-500 group-hover:text-white transition-colors">&rarr;</span>
-          </a>
 
           <!-- GitHub -->
           <a
@@ -504,7 +572,7 @@ const certificates = [
             class="flex justify-between items-center p-6 hover:bg-neutral-900 group transition-colors"
           >
             <div>
-              <span class="text-neutral-400 block mb-1">03 // GITHUB</span>
+              <span class="text-neutral-400 block mb-1">02 // GITHUB</span>
               <span class="text-sm font-bold text-white group-hover:text-white transition-colors">github.com/pulba</span>
             </div>
             <span class="text-neutral-500 group-hover:text-white transition-colors">&rarr;</span>
@@ -517,7 +585,7 @@ const certificates = [
             class="flex justify-between items-center p-6 hover:bg-neutral-900 group transition-colors"
           >
             <div>
-              <span class="text-neutral-400 block mb-1">04 // INSTAGRAM</span>
+              <span class="text-neutral-400 block mb-1">03 // INSTAGRAM</span>
               <span class="text-sm font-bold text-white group-hover:text-white transition-colors">@bang_usia</span>
             </div>
             <span class="text-neutral-500 group-hover:text-white transition-colors">&rarr;</span>
@@ -530,7 +598,7 @@ const certificates = [
             class="flex justify-between items-center p-6 hover:bg-neutral-900 group transition-colors"
           >
             <div>
-              <span class="text-neutral-400 block mb-1">05 // FACEBOOK</span>
+              <span class="text-neutral-400 block mb-1">04 // FACEBOOK</span>
               <span class="text-sm font-bold text-white group-hover:text-white transition-colors">bangusia</span>
             </div>
             <span class="text-neutral-500 group-hover:text-white transition-colors">&rarr;</span>
